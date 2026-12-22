@@ -1,6 +1,9 @@
 
 extends CharacterBody3D
 
+
+
+
 @export_group("Movement")
 @export var speed: float = 5.033
 @export var run_speed: float = 14.0
@@ -94,5 +97,10 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = current_horizontal.x
 	velocity.z = current_horizontal.z
-
+	GameState.player_name= "player1"
+	if velocity.z < 0:
+		GameState.speed = velocity.z * (-1)
+	else:
+		GameState.speed = velocity.z
+	
 	move_and_slide()

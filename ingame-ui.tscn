@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cii5u4p7l274m"]
 
+[ext_resource type="Script" uid="uid://c38c0n2srr8my" path="res://label_speed.gd" id="1_u0yff"]
+
 [node name="IngameUi" type="CanvasLayer" unique_id=759880200]
 
 [node name="crosshair" type="ColorRect" parent="." unique_id=2072363645]
@@ -15,3 +17,15 @@ offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="label_speed" type="Control" parent="." unique_id=303672445]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_u0yff")
+
+[node name="InfoLabel" type="Label" parent="label_speed" unique_id=1297490867]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
