@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cw48od7djpsb0"]
+
+[ext_resource type="PackedScene" uid="uid://bxaqtv5ticwhc" path="res://player.tscn" id="1_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(14.286865, 1, 140.71835)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.80960536, 1, 0.257196, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+size = Vector3(10.1753235, 1, 115.574646)
+
+[node name="main" type="Node3D" unique_id=1472383000]
+
+[node name="Player" parent="." unique_id=1608063009 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4610467, 4.267784, 1.5897094)
+deceleration = 14.0
+jump_force = 4.3
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=617880491]
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1378586514]
+transform = Transform3D(0.99991924, 0, -0.012708027, 0, 1, 0, 0.012708027, 0, 0.99991924, -1.1266102, -0.9575698, -1.5265865)
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1059346324]
+transform = Transform3D(0.9999822, 0, -0.005979521, 0, 1, 0, 0.005979521, 0, 0.9999822, 0.06476453, -0.002432108, -8.924967)
+material_override = SubResource("StandardMaterial3D_onrkg")
+mesh = SubResource("BoxMesh_7dm0k")
