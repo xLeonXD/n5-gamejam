@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cw48od7djpsb0"]
 
 [ext_resource type="PackedScene" uid="uid://bxaqtv5ticwhc" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://hom4fbekqk3" path="res://concrete ai.png" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cii5u4p7l274m" path="res://ingame-ui.tscn" id="3_1bvp3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(14.286865, 1, 140.71835)
@@ -8,7 +10,8 @@ size = Vector3(14.286865, 1, 140.71835)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
-albedo_color = Color(0.80960536, 1, 0.257196, 1)
+albedo_texture = ExtResource("2_h2yge")
+uv1_scale = Vector3(35, 35, 35)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(10.1753235, 1, 115.574646)
@@ -31,3 +34,5 @@ shape = SubResource("BoxShape3D_7dm0k")
 transform = Transform3D(0.9999822, 0, -0.005979521, 0, 1, 0, 0.005979521, 0, 0.9999822, 0.06476453, -0.002432108, -8.924967)
 material_override = SubResource("StandardMaterial3D_onrkg")
 mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="IngameUi" parent="." unique_id=759880200 instance=ExtResource("3_1bvp3")]
