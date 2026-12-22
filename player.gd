@@ -22,6 +22,8 @@ extends CharacterBody3D
 
 @export_group("Crouch and Slide")
 @export var slide_threshold: float = 7.0
+@export var slide_boost: float = 3.0
+@export var slide_max_speed: float = 16.0
 @export var slide_friction: float = 2.5
 @export var crouch_speed_multiplier: float = 0.5
 @export var crouch_camera_offset: float = 0.5
@@ -31,6 +33,7 @@ extends CharacterBody3D
 
 var camera_pitch: float = 0.0
 var standing_camera_height: float
+var was_sliding: bool = false
 
 
 func _ready() -> void:
@@ -86,7 +89,6 @@ func _physics_process(delta: float) -> void:
 	movement.y = 0
 	movement = movement.normalized()
 
-	# Current horizontal speed
 	var current_horizontal := Vector3(velocity.x, 0, velocity.z)
 	var horizontal_speed := current_horizontal.length()
 
@@ -95,14 +97,25 @@ func _physics_process(delta: float) -> void:
 	var sliding := crouching and horizontal_speed > slide_threshold
 
 	if sliding:
-		# Preserve momentum while gradually slowing down
+
+		# Apply boost only once when entering slide
+		if not was_sliding and horizontal_speed > 0.0:
+			var boosted_speed := minf(
+				horizontal_speed + slide_boost,
+				slide_max_speed
+			)
+
+			current_horizontal = current_horizontal.normalized() * boosted_speed
+
+		# Slide friction
 		current_horizontal = current_horizontal.move_toward(
 			Vector3.ZERO,
 			slide_friction * delta
 		)
 
 	elif crouching:
-		# Normal crouch movement
+
+		# Normal crouch
 		var target_velocity := movement * speed * crouch_speed_multiplier
 
 		if direction != Vector3.ZERO:
@@ -117,7 +130,8 @@ func _physics_process(delta: float) -> void:
 			)
 
 	else:
-		# Normal running and walking
+
+		# Normal movement
 		var current_speed := speed
 
 		if Input.is_action_pressed("run"):
@@ -173,3 +187,6 @@ func _physics_process(delta: float) -> void:
 	GameState.speed = horizontal_speed
 
 	move_and_slide()
+
+	# Update slide state ONCE per frame
+	was_sliding = sliding
