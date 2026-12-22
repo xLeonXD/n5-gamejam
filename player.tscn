@@ -9,12 +9,14 @@
 [node name="player" type="CharacterBody3D" unique_id=707993475]
 script = ExtResource("1_4flbx")
 speed = 4.0
-acceleration = 10.0
-strafe_acceleration = 50.0
+run_speed = 9.0
+acceleration = 5.0
+strafe_acceleration = 8.0
+deceleration = 15.0
 jump_force = 5.0
 max_fov = 115.0
 max_effect_speed = 10.0
-slide_boost = 1.001
+slide_boost = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1058803116]
 shape = SubResource("CapsuleShape3D_sh265")

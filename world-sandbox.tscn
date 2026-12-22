@@ -16,6 +16,14 @@ uv1_scale = Vector3(35, 35, 35)
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(10.1753235, 1, 115.574646)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_57lde"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dg76c"]
+size = Vector3(5.3809204, 2.0880127, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o4ag7"]
+size = Vector3(5.417053, 2.0800781, 1)
+
 [node name="world sandbox" type="Node3D" unique_id=1472383000]
 
 [node name="Player" parent="." unique_id=1608063009 instance=ExtResource("1_ig7tw")]
@@ -36,3 +44,19 @@ material_override = SubResource("StandardMaterial3D_onrkg")
 mesh = SubResource("BoxMesh_7dm0k")
 
 [node name="IngameUi" parent="." unique_id=759880200 instance=ExtResource("3_1bvp3")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=848061228]
+transform = Transform3D(1, 0, 0, 0, -0.17650202, -0.98430026, 0, 0.98430026, -0.17650202, 0, 2.2899222, 0.030917525)
+mesh = SubResource("CapsuleMesh_57lde")
+
+[node name="slide_wall" type="StaticBody3D" parent="." unique_id=1216903760]
+transform = Transform3D(0.97593844, 0.21804637, 0, -0.21804637, 0.97593844, 0, 0, 0, 1, 2.2669826, 2.1548727, 9.987549)
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="slide_wall" unique_id=15026369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11727905, 0.54400635, -0.011096001)
+shape = SubResource("BoxShape3D_dg76c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="slide_wall" unique_id=1949433892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12893677, 0.54003906, 0)
+mesh = SubResource("BoxMesh_o4ag7")
