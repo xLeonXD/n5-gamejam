@@ -20,14 +20,23 @@ extends CharacterBody3D
 @export var max_effect_speed: float = 14.0
 @export var fov_smoothing: float = 3.0
 
+@export_group("Crouch and Slide")
+@export var slide_threshold: float = 7.0
+@export var slide_friction: float = 2.5
+@export var crouch_speed_multiplier: float = 0.5
+@export var crouch_camera_offset: float = 0.5
+@export var crouch_smoothing: float = 8.0
+
 @onready var camera: Camera3D = $Camera3D
 
 var camera_pitch: float = 0.0
+var standing_camera_height: float
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.fov = normal_fov
+	standing_camera_height = camera.position.y
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,33 +86,73 @@ func _physics_process(delta: float) -> void:
 	movement.y = 0
 	movement = movement.normalized()
 
-	# Running
-	var current_speed := speed
-
-	if Input.is_action_pressed("run"):
-		current_speed = run_speed
-
-	# Acceleration and deceleration
-	var target_velocity := movement * current_speed
-
+	# Current horizontal speed
 	var current_horizontal := Vector3(velocity.x, 0, velocity.z)
+	var horizontal_speed := current_horizontal.length()
 
-	if direction != Vector3.ZERO:
-		current_horizontal = current_horizontal.move_toward(
-			target_velocity,
-			acceleration * delta
-		)
-	else:
+	# Crouch and slide
+	var crouching := Input.is_action_pressed("crouch")
+	var sliding := crouching and horizontal_speed > slide_threshold
+
+	if sliding:
+		# Preserve momentum while gradually slowing down
 		current_horizontal = current_horizontal.move_toward(
 			Vector3.ZERO,
-			deceleration * delta
+			slide_friction * delta
 		)
+
+	elif crouching:
+		# Normal crouch movement
+		var target_velocity := movement * speed * crouch_speed_multiplier
+
+		if direction != Vector3.ZERO:
+			current_horizontal = current_horizontal.move_toward(
+				target_velocity,
+				acceleration * delta
+			)
+		else:
+			current_horizontal = current_horizontal.move_toward(
+				Vector3.ZERO,
+				deceleration * delta
+			)
+
+	else:
+		# Normal running and walking
+		var current_speed := speed
+
+		if Input.is_action_pressed("run"):
+			current_speed = run_speed
+
+		var target_velocity := movement * current_speed
+
+		if direction != Vector3.ZERO:
+			current_horizontal = current_horizontal.move_toward(
+				target_velocity,
+				acceleration * delta
+			)
+		else:
+			current_horizontal = current_horizontal.move_toward(
+				Vector3.ZERO,
+				deceleration * delta
+			)
 
 	velocity.x = current_horizontal.x
 	velocity.z = current_horizontal.z
 
+	# Camera crouch animation
+	var target_camera_height := standing_camera_height
+
+	if crouching:
+		target_camera_height -= crouch_camera_offset
+
+	camera.position.y = lerpf(
+		camera.position.y,
+		target_camera_height,
+		crouch_smoothing * delta
+	)
+
 	# Speed-based FOV
-	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
+	horizontal_speed = Vector2(velocity.x, velocity.z).length()
 
 	var speed_ratio: float = clampf(
 		horizontal_speed / max_effect_speed,
