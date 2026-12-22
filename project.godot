@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="parkour race"
-run/main_scene="uid://cw48od7djpsb0"
+run/main_scene="uid://c0lwhmj6pkssb"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

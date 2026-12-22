@@ -16,7 +16,7 @@ uv1_scale = Vector3(35, 35, 35)
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(10.1753235, 1, 115.574646)
 
-[node name="main" type="Node3D" unique_id=1472383000]
+[node name="world sandbox" type="Node3D" unique_id=1472383000]
 
 [node name="Player" parent="." unique_id=1608063009 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4610467, 4.267784, 1.5897094)
