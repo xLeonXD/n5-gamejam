@@ -9,6 +9,8 @@
 [node name="player" type="CharacterBody3D" unique_id=707993475]
 script = ExtResource("1_4flbx")
 speed = 4.0
+acceleration = 10.0
+strafe_acceleration = 50.0
 jump_force = 5.0
 max_fov = 115.0
 max_effect_speed = 10.0

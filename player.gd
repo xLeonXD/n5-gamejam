@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var speed: float = 5.033
 @export var run_speed: float = 14.0
 @export var acceleration: float = 2.5
+@export var strafe_acceleration: float = 5.0
 @export var deceleration: float = 7.0
 
 @export_group("Jump")
@@ -89,6 +90,7 @@ func _physics_process(delta: float) -> void:
 	movement.y = 0
 	movement = movement.normalized()
 
+	# Current horizontal velocity
 	var current_horizontal := Vector3(velocity.x, 0, velocity.z)
 	var horizontal_speed := current_horizontal.length()
 
@@ -98,7 +100,7 @@ func _physics_process(delta: float) -> void:
 
 	if sliding:
 
-		# Apply boost only once when entering slide
+		# Apply boost once when entering slide
 		if not was_sliding and horizontal_speed > 0.0:
 			var boosted_speed := minf(
 				horizontal_speed + slide_boost,
@@ -140,10 +142,20 @@ func _physics_process(delta: float) -> void:
 		var target_velocity := movement * current_speed
 
 		if direction != Vector3.ZERO:
-			current_horizontal = current_horizontal.move_toward(
-				target_velocity,
+
+			# Independent X and Z acceleration
+			current_horizontal.x = move_toward(
+				current_horizontal.x,
+				target_velocity.x,
+				strafe_acceleration * delta
+			)
+
+			current_horizontal.z = move_toward(
+				current_horizontal.z,
+				target_velocity.z,
 				acceleration * delta
 			)
+
 		else:
 			current_horizontal = current_horizontal.move_toward(
 				Vector3.ZERO,
@@ -188,5 +200,5 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Update slide state ONCE per frame
+	# Update slide state once per frame
 	was_sliding = sliding
