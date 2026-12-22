@@ -1,9 +1,6 @@
 
 extends CharacterBody3D
 
-
-
-
 @export_group("Movement")
 @export var speed: float = 5.033
 @export var run_speed: float = 14.0
@@ -17,6 +14,12 @@ extends CharacterBody3D
 @export_group("Mouse")
 @export var mouse_sensitivity: float = 0.002
 
+@export_group("Speed Effects")
+@export var normal_fov: float = 75.0
+@export var max_fov: float = 100.0
+@export var max_effect_speed: float = 14.0
+@export var fov_smoothing: float = 3.0
+
 @onready var camera: Camera3D = $Camera3D
 
 var camera_pitch: float = 0.0
@@ -24,6 +27,7 @@ var camera_pitch: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera.fov = normal_fov
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -97,10 +101,26 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = current_horizontal.x
 	velocity.z = current_horizontal.z
-	GameState.player_name= "player1"
-	if velocity.z < 0:
-		GameState.speed = velocity.z * (-1)
-	else:
-		GameState.speed = velocity.z
-	
+
+	# Speed-based FOV
+	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
+
+	var speed_ratio: float = clampf(
+		horizontal_speed / max_effect_speed,
+		0.0,
+		1.0
+	)
+
+	var target_fov: float = lerpf(normal_fov, max_fov, speed_ratio)
+
+	camera.fov = lerpf(
+		camera.fov,
+		target_fov,
+		fov_smoothing * delta
+	)
+
+	# Game state
+	GameState.player_name = "player1"
+	GameState.speed = horizontal_speed
+
 	move_and_slide()

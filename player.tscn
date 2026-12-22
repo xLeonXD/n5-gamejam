@@ -10,6 +10,9 @@
 script = ExtResource("1_4flbx")
 speed = 2.0
 jump_force = 5.0
+max_fov = 150.0
+max_effect_speed = 5.0
+fov_smoothing = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1058803116]
 shape = SubResource("CapsuleShape3D_sh265")
